@@ -1,0 +1,152 @@
+
+.container {
+  display: grid;/* tells the browser this container is a grid
+  grid-template-columns: 240px 1fr; /* Sidebar is fixed, Main expands */ /* First column is exactly 240px and the second column takes exactly 1fr(fraction of the remaining space)*/
+  grid-template-rows: 60px 1fr;    /* Header is fixed height */
+  height: 100vh;
+  grid-template-areas: 
+    "header header" /*top row is only headers, bottom row is split between sidebar and main*/
+    "sidebar main";
+}
+
+header { grid-area: header; background: #fff; border-bottom: 1px solid #ddd; }
+aside { grid-area: sidebar; background: #fff; }
+main { grid-area: main; background: #f9f9f9; overflow-y: auto; }
+
+.video-card {
+     width:100%;
+     cursor: pointer;
+
+}
+
+
+.thumbnail {
+     width: 100%;
+     border-radius: 12px;
+     aspect-ratio: 16/9;
+    object-fit: cover;
+}
+
+.video-info {
+     display: flex;
+     margin-top: 12px;
+     gap: 12;
+    
+}
+
+.channel-icon {
+    width: 36px;
+    height: 39px;
+    background-image: #ccc;
+    border-radius: 50%;
+    flex-shrink: 0; /*prevents the icon from getting squashed*/
+
+}
+.video-title {
+    font-size: 1rem;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+}
+
+.channel-name {
+     font-size: 0.9rem;
+     color: #606060;
+    margin: 0;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(autofill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 24px;
+}
+
+aside {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    padding: 12px;
+    gap: 4px;
+    
+}
+
+.nav-item {
+    display: flex;
+    align-items: center; /* Vertical center */
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 14px;
+}
+
+.nav-item:hover {
+    background-color: #f2f2f2; /* Subtle gray highlight */
+}
+
+.nav-icon {
+    margin-right: 16px;
+    width: 24px;
+    text-align: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between; /* Pushes left, middle, and right apart */
+    align-items: center;
+    padding: 0 16px;
+}
+
+.header-middle {
+    display: flex;
+    flex-grow: 1; /* This is the magic: it tells the search bar to GROW */
+    max-width: 600px; /* But don't grow forever (keeps it centered) */
+    margin: 0 40px;
+}
+
+.header-middle input {
+    width: 100%; /* Take up all space inside the .header-middle container */
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 20px 0 0 20px; /* Rounded left corners */
+}
+
+.header-middle button {
+    padding: 8px 20px;
+    border: 1px solid #ccc;
+    border-left: none; /* Merge with the input */
+    border-radius: 0 20px 20px 0; /* Rounded right corners */
+}
+
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    overflow-x: auto; /* This allows horizontal scrolling! */
+    white-space: nowrap;
+    background: #f9f9f9;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Hide the scrollbar for a cleaner "YouTube" look */
+.filter-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    padding: 6px 12px;
+    background-color: #eee;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    flex: 0 0 auto; /* Prevents chips from shrinking */
+}
+
+.chip.active {
+    background-color: #000;
+    color: #fff;
+}
